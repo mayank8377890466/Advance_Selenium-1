@@ -78,8 +78,10 @@ public class    ForgotPasswordTest extends TestBase {
         }
         finally {
             //reportResult(testProject, testPlan, testCase, build, notes, result);
-            ExtentFactory.getInstance().getExtent().assignCategory("Forgot Password");
-            ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            if (ExtentFactory.getInstance().getExtent() != null) {
+                ExtentFactory.getInstance().getExtent().assignCategory("Forgot Password");
+                ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            }
         }
     }
 
@@ -105,8 +107,10 @@ public class    ForgotPasswordTest extends TestBase {
         }
         finally {
             //reportResult(testProject, testPlan, testCase, build, notes, result);
-            ExtentFactory.getInstance().getExtent().assignCategory("Forgot Password");
-            ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            if (ExtentFactory.getInstance().getExtent() != null) {
+                ExtentFactory.getInstance().getExtent().assignCategory("Forgot Password");
+                ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            }
         }
     }
 

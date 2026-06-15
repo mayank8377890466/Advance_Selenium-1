@@ -22,11 +22,11 @@ public class ActionEngine {
 	public void sendKeys_custom(WebElement element, String fieldName, String valueToBeSent) {
 		try {
 			element.sendKeys(valueToBeSent);
-			//log success message in exgent report
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Ented value as: "+valueToBeSent);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Ented value as: "+valueToBeSent);
 		} catch (Exception e) {
-			//log failure in extent
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Value enter in field: "+fieldName + " is failed due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Value enter in field: "+fieldName + " is failed due to exception: "+e);
 		}
 	}
 
@@ -35,11 +35,11 @@ public class ActionEngine {
 	public void click_custom(WebElement element, String fieldName) {
 		try {
 			element.click();
-			//log success message in exgent report
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Clicked Successfully! ");
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Clicked Successfully! ");
 		} catch (Exception e) {
-			//log failure in extent
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to click on field: " +fieldName +" due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to click on field: " +fieldName +" due to exception: "+e);
 		}
 	}
 
@@ -49,9 +49,11 @@ public class ActionEngine {
 		try {
 			element.clear();
 			Thread.sleep(250);
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Data Cleared Successfully! ");
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Data Cleared Successfully! ");
 		} catch (Exception e) {
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to clear Data on field: " +fieldName +" due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to clear Data on field: " +fieldName +" due to exception: "+e);
 
 		} 
 	}
@@ -63,10 +65,12 @@ public class ActionEngine {
 			executor.executeScript("arguments[0].scrollIntoView(true);", element);
 			Actions actions = new Actions(DriverFactory.getInstance().getDriver());		
 			actions.moveToElement(element).build().perform();
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Mouse hovered Successfully! ");
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Mouse hovered Successfully! ");
 			Thread.sleep(1000);
 		}catch(Exception e){
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to hover mouse on field: " +fieldName +" due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Unable to hover mouse on field: " +fieldName +" due to exception: "+e);
 
 		}
 	}
@@ -77,10 +81,12 @@ public class ActionEngine {
 		boolean flag = false;
 		try {
 			flag = element.isDisplayed();
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Presence of field is: "+ flag);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Presence of field is: "+ flag);
 			return flag;
 		} catch (Exception e) {
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Checking for presence of field: " +fieldName +" not tested due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Checking for presence of field: " +fieldName +" not tested due to exception: "+e);
 			return flag;
 		}
 	}
@@ -91,9 +97,11 @@ public class ActionEngine {
 		try {
 			Select s = new Select(element);
 			s.selectByVisibleText(ddVisibleText);
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Dropdown Value Selected by visible text: "+ ddVisibleText);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Dropdown Value Selected by visible text: "+ ddVisibleText);
 		} catch (Exception e) {
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Dropdown value not selected for field: " +fieldName +"  due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Dropdown value not selected for field: " +fieldName +"  due to exception: "+e);
 		}
 	}
 
@@ -102,9 +110,11 @@ public class ActionEngine {
 		try {
 			Select s = new Select(element);
 			s.selectByValue(ddValue);
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Dropdown Value Selected by visible text: "+ ddValue);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Dropdown Value Selected by visible text: "+ ddValue);
 		} catch (Exception e) {
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Dropdown value not selected for field: " +fieldName +"  due to exception: "+e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Dropdown value not selected for field: " +fieldName +"  due to exception: "+e);
 		}
 	}
 
@@ -112,9 +122,11 @@ public class ActionEngine {
 	public void assertEqualsString_custom(String expvalue, String actualValue, String locatorName) throws Throwable {
 		try {
 			if(actualValue.equals(expvalue)) {
-				ExtentFactory.getInstance().getExtent().log(Status.PASS, "String Assertion is successful on field "+ locatorName + " Expected value was: "+ expvalue + " actual value is: "+actualValue);
+				if (ExtentFactory.getInstance().getExtent() != null)
+					ExtentFactory.getInstance().getExtent().log(Status.PASS, "String Assertion is successful on field "+ locatorName + " Expected value was: "+ expvalue + " actual value is: "+actualValue);
 			}else {
-				ExtentFactory.getInstance().getExtent().log(Status.FAIL, "String Assertion FAILED on field "+ locatorName + " Expected value was: "+ expvalue + " actual value is: "+actualValue);
+				if (ExtentFactory.getInstance().getExtent() != null)
+					ExtentFactory.getInstance().getExtent().log(Status.FAIL, "String Assertion FAILED on field "+ locatorName + " Expected value was: "+ expvalue + " actual value is: "+actualValue);
 				Assert.assertTrue(false);
 			}
 		} catch (Exception e) {
@@ -127,10 +139,12 @@ public class ActionEngine {
 		String text = "";
 		try {
 			text = element.getText();
-			ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Text retried is: "+ text);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.PASS, fieldName+"==> Text retried is: "+ text);
 			return text;
 		} catch (Exception e) {		
-			ExtentFactory.getInstance().getExtent().log(Status.FAIL, fieldName+"==> Text not retried due to exception: "+ e);
+			if (ExtentFactory.getInstance().getExtent() != null)
+				ExtentFactory.getInstance().getExtent().log(Status.FAIL, fieldName+"==> Text not retried due to exception: "+ e);
 
 		}
 		return text;

@@ -84,8 +84,10 @@ public class LoginTest extends TestBase {
             Assert.fail("Cant do login");
         } finally {
             //reportResult(testProject, testPlan, testCase, build, notes, result);
-            ExtentFactory.getInstance().getExtent().assignCategory("Login");
-            ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            if (ExtentFactory.getInstance().getExtent() != null) {
+                ExtentFactory.getInstance().getExtent().assignCategory("Login");
+                ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+            }
         }
     }
 
@@ -117,7 +119,9 @@ public class LoginTest extends TestBase {
             Assert.fail("Cant do login");
         }finally {
             //reportResult(testProject, testPlan, testCase, build, notes, result);
-            ExtentFactory.getInstance().getExtent().assignCategory("Login");
+            if (ExtentFactory.getInstance().getExtent() != null) {
+                ExtentFactory.getInstance().getExtent().assignCategory("Login");
+            }
             assignAuthor();
             assignDevice();
         }

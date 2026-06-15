@@ -29,17 +29,19 @@ public class ListenersImplementation implements ITestListener{
 		   ExtentTest test;
 		   
 	public void onTestStart(ITestResult result) {
-		//before each test case
+		if (report == null) return;
 		test = report.createTest(result.getMethod().getMethodName());
 		ExtentFactory.getInstance().setExtent(test);
 	}
 
 	public void onTestSuccess(ITestResult result) {
+		if (ExtentFactory.getInstance().getExtent() == null) return;
 		ExtentFactory.getInstance().getExtent().log(Status.PASS, "Test Case: "+result.getMethod().getMethodName()+ " is Passed.");
 		ExtentFactory.getInstance().removeExtentObject();
 	}
 
 	public void onTestFailure(ITestResult result) {
+		if (ExtentFactory.getInstance().getExtent() == null) return;
 		ExtentFactory.getInstance().getExtent().log(Status.FAIL, "Test Case: "+result.getMethod().getMethodName()+ " is Failed.");
 		ExtentFactory.getInstance().getExtent().log(Status.FAIL, result.getThrowable());
 		
@@ -79,6 +81,7 @@ public class ListenersImplementation implements ITestListener{
 	}
 
 	public void onTestSkipped(ITestResult result) {
+		if (ExtentFactory.getInstance().getExtent() == null) return;
 		ExtentFactory.getInstance().getExtent().log(Status.SKIP, "Test Case: "+result.getMethod().getMethodName()+ " is skipped.");
 		ExtentFactory.getInstance().removeExtentObject();
 	}
@@ -98,8 +101,9 @@ public class ListenersImplementation implements ITestListener{
 	}
 
 	public void onFinish(ITestContext context) {
-		//close extent
-		report.flush();
+		if (report != null) {
+			report.flush();
+		}
 	}
 
 }

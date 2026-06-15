@@ -47,13 +47,16 @@ public class TestBase extends ActionEngine {
 //
     //@AfterMethod
     public void assignDevice() {
-        ExtentFactory.getInstance().getExtent().assignDevice(browserName);
+        if (ExtentFactory.getInstance().getExtent() != null) {
+            ExtentFactory.getInstance().getExtent().assignDevice(browserName);
+        }
     }
 
     //@AfterMethod
     public void assignAuthor() {
-        ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
-
+        if (ExtentFactory.getInstance().getExtent() != null) {
+            ExtentFactory.getInstance().getExtent().assignAuthor("Mayank Mishra");
+        }
     }
 
 
